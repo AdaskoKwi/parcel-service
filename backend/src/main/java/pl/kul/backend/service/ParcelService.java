@@ -28,9 +28,13 @@ public class ParcelService {
         return parcelRepository.getById(id);
     }
 
-    public void addParcel(Parcel parcel) {
-        parcel.setId(idGenerator.generateId());
+    public String addParcel(Parcel parcel) {
+        String parcelId = idGenerator.generateId();
+
+        parcel.setId(parcelId);
         parcelRepository.save(parcel);
+
+        return parcelId;
     }
 
     public void updateStatus(String id, ParcelStatus status) {

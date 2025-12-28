@@ -22,7 +22,7 @@ public class Locker {
     private LockerStatus status;
     private String location;
 
-    @OneToMany(mappedBy = "locker")
+    @OneToMany()
     private List<Parcel> parcels = new ArrayList<>();
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)

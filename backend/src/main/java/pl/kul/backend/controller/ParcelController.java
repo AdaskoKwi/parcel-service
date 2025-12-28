@@ -30,7 +30,7 @@ public class ParcelController {
     }
 
     @PostMapping("/add")
-    public void addParcel(@RequestBody ParcelDTO dto) {
+    public String addParcel(@RequestBody ParcelDTO dto) {
         Parcel parcel = new Parcel();
 
         parcel.setSize(dto.size());
@@ -39,7 +39,7 @@ public class ParcelController {
         parcel.setReceiver(dto.receiver());
         parcel.setFragile(dto.isFragile());
 
-        parcelService.addParcel(parcel);
+        return parcelService.addParcel(parcel);
     }
 
     @PutMapping("/{id}")

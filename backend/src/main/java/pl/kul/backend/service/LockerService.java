@@ -37,10 +37,17 @@ public class LockerService {
         Locker locker = getById(lockerId);
         Parcel parcel = parcelRepository.getById(parcelId);
 
-        if (locker.hasSpace(parcel.getSize())) {
-            locker.getParcels().add(parcel);
-            parcel.setLocker(locker);
+        if (locker.hasSpace(parcel.getSize()) && isActive(locker.getStatus())) {
+            List<Parcel> newParcels = locker.getParcels();
+            newParcels.add(parcel);
+            locker.setParcels(newParcels);
+
+            lockerRepository.save(locker);
         }
+    }
+
+    private boolean isActive(LockerStatus status) {
+        return status.equals(LockerStatus.ACTIVE);
     }
 
     public void updateLockerStatus(int id, LockerStatus status) {

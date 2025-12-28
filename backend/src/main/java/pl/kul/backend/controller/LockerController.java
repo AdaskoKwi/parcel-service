@@ -3,6 +3,7 @@ package pl.kul.backend.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import pl.kul.backend.DTO.LockerDTO;
+import pl.kul.backend.DTO.ParcelIdDTO;
 import pl.kul.backend.model.locker.Locker;
 import pl.kul.backend.model.locker.LockerSlot;
 import pl.kul.backend.model.locker.LockerStatus;
@@ -44,6 +45,11 @@ public class LockerController {
             locker.getSlots().add(slot);
         });
         lockerService.addLocker(locker);
+    }
+
+    @PutMapping("/add/{lockerId}")
+    public void addParcelToLocker(@PathVariable int lockerId, @RequestBody ParcelIdDTO dto) {
+        lockerService.addParcelToLocker(lockerId, dto.parcelId());
     }
 
     @PutMapping("/status/{id}")
