@@ -1,0 +1,16 @@
+.navigation-card-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 24px;
+    width: 20vw;
+    height: 30vh;
+    background: hsl(44, 92%, 50%);
+    transition: .2s ease-in-out;
+}
+
+.navigation-card-div:hover {
+    cursor: pointer;
+    background: #F7A008;
+    transition: .2s ease;
+}

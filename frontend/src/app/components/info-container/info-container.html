@@ -1,0 +1,16 @@
+<div [formGroup]="group" class="info-container">
+    <div class="title-div">
+        <h2>{{ label }}</h2>
+    </div>
+
+    <div class="info-div">
+        <div class="info-input-field">
+            <p>Imię*</p>
+            <input type="text" formControlName="firstName">
+        </div>
+        <div class="info-input-field">
+            <p>Nazwisko*</p>
+            <input type="text" formControlName="lastName">
+        </div>
+    </div>
+</div>

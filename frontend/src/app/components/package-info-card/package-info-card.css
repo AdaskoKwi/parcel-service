@@ -1,0 +1,15 @@
+.package-info-card {
+    border: 2px solid hsl(44, 92%, 50%);
+    border-radius: 24px;
+    padding: 1rem;
+    width: auto;
+    height: auto;
+}
+
+.package-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    padding-top: 2vh;
+}

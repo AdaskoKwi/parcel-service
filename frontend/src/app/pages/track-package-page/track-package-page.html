@@ -1,0 +1,14 @@
+<div class="track-package-page-div">
+    <h1>Śledź paczkę</h1>
+    <div class="track-input-container">
+        <div class="track-input-wrapper">
+            <input class="track-input" [(ngModel)]="packageId" placeholder="Wpisz numer przesyłki">
+            <p>Np. 87323498761234087293873 (23 znaki)</p>
+        </div>
+
+        <div class="button-container">
+            <button [disabled]="isInvalid()" [routerLink]="['/track', packageId()]" class="track-button">Znajdź</button>
+            <p>.</p>
+        </div>
+    </div>
+</div>

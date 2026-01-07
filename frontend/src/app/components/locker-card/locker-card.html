@@ -1,0 +1,16 @@
+<div class="locker-card-wrapper">
+    <div class="locker-card">
+        <div class="locker-image-div">
+            <img src="/locker_1832687.png" alt="parcel-locker">
+        </div>
+
+        <div class="locker-info-div">
+            <p>Adres: {{locker.location}}</p>
+            <p>Stan paczkomatu: {{getTextStatus()}}</p>
+        </div>
+
+        <div class="locker-action-div">
+            <button (click)="selectThisLocker()" class="locker-select-button">Wybierz</button>
+        </div>
+    </div>
+</div>
