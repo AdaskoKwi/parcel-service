@@ -75,6 +75,7 @@
                     <p>Rozmiar: <strong>{{packageForm.value.size}}</strong></p>
                     <p>Nadawca: {{packageForm.value.sender?.firstName}} {{packageForm.value.sender?.lastName}}</p>
                     <p>Odbiorca: {{packageForm.value.receiver?.firstName}} {{packageForm.value.receiver?.lastName}}</p>
+                    <p>Ostrożność: {{isFragile()}}</p>
                     <p>Paczkomat: {{packageForm.value.selectedLocker?.location || "Brak"}}</p>
                 </div>
                 <button class="submit-form-button">Potwierdź</button>

@@ -1,7 +1,8 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {LockerCard} from '../../components/locker-card/locker-card';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {InfoContainer} from '../../components/info-container/info-container';
+import {Locker} from '../../model/locker';
 
 @Component({
   selector: 'app-send-package-page',
@@ -15,12 +16,10 @@ import {InfoContainer} from '../../components/info-container/info-container';
   styleUrl: './send-package-page.css',
 })
 export class SendPackagePage implements OnInit{
+    private formBuilder: FormBuilder = inject(FormBuilder)
     isLockerSelected: boolean = false;
     packageForm!: FormGroup;
     sizes: string[] = ["Mała", "Średnia", "Duża"];
-
-    constructor(private formBuilder: FormBuilder) {
-    }
 
     ngOnInit(): void {
         this.packageForm = this.formBuilder.group({
@@ -54,7 +53,11 @@ export class SendPackagePage implements OnInit{
         }
     }
 
-    lockers = [
+    isFragile() {
+        return this.packageForm.value.isFragile ? "Tak" : "Nie";
+    }
+
+    lockers: Locker[] = [
         {
             id: 5,
             status: "ACTIVE",

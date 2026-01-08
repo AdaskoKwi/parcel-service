@@ -1,4 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Locker} from '../../model/locker';
 
 @Component({
   selector: 'app-locker-card',
@@ -7,11 +8,15 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
   styleUrl: './locker-card.css',
 })
 export class LockerCard {
-    @Input() locker!:any
+    @Input() locker!:Locker
     @Output() onSelect = new EventEmitter<any>();
 
     selectThisLocker() {
         this.onSelect.emit(this.locker);
+    }
+
+    isActive() {
+        return this.locker.status === "ACTIVE";
     }
 
     getTextStatus():string {

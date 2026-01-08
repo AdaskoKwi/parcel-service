@@ -2,12 +2,21 @@
     <h2>Stan twojej przesyłki</h2>
 
     <div class="package-info">
-        <h3>Status przesyłki: {{testPackage.status}}</h3>
+        <h3>Status przesyłki: {{getStatusText()}}</h3>
         <p>Numer przesyłki: {{testPackage.id}}</p>
-        <p>Rozmiar: {{testPackage.size}}</p>
-        <p>Dane nadawcy: {{testPackage.sender}}</p>
-        <p>Dane odbiorcy: {{testPackage.receiver}}</p>
-        <p>Delikatna paczka: {{testPackage.fragile}}</p>
+        <p>Rozmiar: {{getSizeText(testPackage.size)}}</p>
+        <p>Dane nadawcy: {{getUserData(testPackage.sender)}}</p>
+        <p>Dane odbiorcy: {{getUserData(testPackage.receiver)}}</p>
+        <p>Delikatna paczka: {{isFragile()}}</p>
     </div>
 
+    <div class="options-div">
+        @if (!isCollected()) {
+            @if (!isShipped()) {
+                <button class="package-options-button">Przekieruj do innego paczkomatu</button>
+            } @else {
+                <button class="package-options-button">Odbierz paczkę</button>
+            }
+        }
+    </div>
 </div>

@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {PackageInfoCard} from '../../components/package-info-card/package-info-card';
 
@@ -11,14 +11,10 @@ import {PackageInfoCard} from '../../components/package-info-card/package-info-c
   styleUrl: './package-info-page.css',
 })
 export class PackageInfoPage implements OnInit{
-    @Input() packageId!: String;
-
-    constructor(private route: ActivatedRoute) {
-    }
+    packageId: String | null = null;
+    private route = inject(ActivatedRoute)
 
     ngOnInit(): void {
-        this.route.paramMap.subscribe(params => {
-            this.packageId = params.get('packageId')!;
-        })
+        this.packageId = this.route.snapshot.paramMap.get('packageId');
     }
 }

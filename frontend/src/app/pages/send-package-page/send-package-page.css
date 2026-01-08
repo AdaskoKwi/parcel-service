@@ -140,7 +140,7 @@
 
 .submit-form-button:hover {
     cursor: pointer;
-    background: hsl(44, 92%, 45%);
+    background: #F7A008;
     transition: .2s ease;
 }
 

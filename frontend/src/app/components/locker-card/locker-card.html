@@ -5,12 +5,12 @@
         </div>
 
         <div class="locker-info-div">
-            <p>Adres: {{locker.location}}</p>
-            <p>Stan paczkomatu: {{getTextStatus()}}</p>
+            <p><strong>Adres:</strong> {{locker.location}}</p>
+            <p><strong>Stan paczkomatu:</strong> {{getTextStatus()}}</p>
         </div>
 
         <div class="locker-action-div">
-            <button (click)="selectThisLocker()" class="locker-select-button">Wybierz</button>
+            <button (click)="selectThisLocker()" [disabled]="!isActive()" class="locker-select-button">Wybierz</button>
         </div>
     </div>
 </div>
