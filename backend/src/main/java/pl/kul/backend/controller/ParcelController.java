@@ -8,6 +8,7 @@ import pl.kul.backend.model.parcel.ParcelStatus;
 import pl.kul.backend.service.ParcelService;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/parcels")
@@ -25,7 +26,7 @@ public class ParcelController {
     }
 
     @GetMapping("/{id}")
-    public Parcel getById(@PathVariable String id) {
+    public Optional<Parcel> getById(@PathVariable String id) {
         return parcelService.getById(id);
     }
 

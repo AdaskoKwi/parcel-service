@@ -9,6 +9,7 @@ import pl.kul.backend.utils.ParcelIdGenerator;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ParcelService {
@@ -24,8 +25,8 @@ public class ParcelService {
         return parcelRepository.findAll();
     }
 
-    public Parcel getById(String id) {
-        return parcelRepository.getById(id);
+    public Optional<Parcel> getById(String id) {
+        return parcelRepository.findById(id);
     }
 
     public String addParcel(Parcel parcel) {
@@ -38,10 +39,12 @@ public class ParcelService {
     }
 
     public void updateStatus(String id, ParcelStatus status) {
-        Parcel parcel = getById(id);
-        parcel.setStatus(status);
+        Optional<Parcel> parcel = getById(id);
 
-        parcelRepository.save(parcel);
+        if (parcel.isPresent()) {
+            parcel.get().setStatus(status);
+            parcelRepository.save(parcel.get());
+        }
     }
 
     public void deleteById(String id) {
