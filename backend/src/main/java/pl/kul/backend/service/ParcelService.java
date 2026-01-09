@@ -2,6 +2,8 @@ package pl.kul.backend.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import pl.kul.backend.exception.ParcelAlreadyExistsException;
+import pl.kul.backend.exception.ParcelDoesNotExistException;
 import pl.kul.backend.model.parcel.Parcel;
 import pl.kul.backend.model.parcel.ParcelStatus;
 import pl.kul.backend.repository.ParcelRepository;
@@ -26,6 +28,10 @@ public class ParcelService {
     }
 
     public Optional<Parcel> getById(String id) {
+        if (!parcelRepository.existsById(id)) {
+            throw new ParcelDoesNotExistException(id);
+        }
+
         return parcelRepository.findById(id);
     }
 
@@ -33,12 +39,21 @@ public class ParcelService {
         String parcelId = idGenerator.generateId();
 
         parcel.setId(parcelId);
+
+        if (parcelRepository.existsById(parcelId)) {
+            throw new ParcelAlreadyExistsException(parcelId);
+        }
+
         parcelRepository.save(parcel);
 
         return parcelId;
     }
 
     public void updateStatus(String id, ParcelStatus status) {
+        if (!parcelRepository.existsById(id)) {
+            throw new ParcelDoesNotExistException(id);
+        }
+
         Optional<Parcel> parcel = getById(id);
 
         if (parcel.isPresent()) {
@@ -48,6 +63,9 @@ public class ParcelService {
     }
 
     public void deleteById(String id) {
+        if (!parcelRepository.existsById(id)) {
+            throw new RuntimeException("Parcel not found: " + id);
+        }
         parcelRepository.deleteById(id);
     }
 }

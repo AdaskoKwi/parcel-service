@@ -8,6 +8,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import pl.kul.backend.exception.ParcelAlreadyExistsException;
 import pl.kul.backend.model.parcel.Parcel;
 import pl.kul.backend.model.parcel.ParcelStatus;
 import pl.kul.backend.repository.ParcelRepository;
@@ -40,15 +41,34 @@ class ParcelServiceTest {
     }
 
     @Test
+    void getAll_shouldReturnEmptyList_whenNoParcelsFound() {
+        Mockito.when(parcelRepository.findAll()).thenReturn(List.of());
+
+        List<Parcel> result = parcelService.getAll();
+
+        assertThat(result).isEmpty();
+    }
+
+    @Test
     void getById() {
         Parcel expectedParcel = ParcelTestData.createParcel();
 
+        Mockito.when(parcelRepository.existsById(expectedParcel.getId())).thenReturn(true);
         Mockito.when(parcelRepository.findById(expectedParcel.getId())).thenReturn(Optional.of(expectedParcel));
 
         Optional<Parcel> result = parcelService.getById(expectedParcel.getId());
 
         result.ifPresent(parcel -> assertThat(parcel)
                 .isSameAs(expectedParcel));
+    }
+
+    @Test
+    void getById_shouldThrowException_whenPackageDoesNotExist() {
+        String nonExistentId = "ididididi";
+
+        assertThatThrownBy(() -> parcelService.getById(nonExistentId))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessageContaining(nonExistentId);
     }
 
     @Test
@@ -68,11 +88,25 @@ class ParcelServiceTest {
     }
 
     @Test
+    void addParcel_shouldThrowException_whenParcelWithSameIdExists() {
+        Parcel inputParcel = ParcelTestData.createParcel();
+
+        Mockito.when(parcelRepository.existsById(any())).thenReturn(true);
+
+        assertThatThrownBy(() -> parcelService.addParcel(inputParcel))
+                .isInstanceOf(ParcelAlreadyExistsException.class)
+                .hasMessageContaining(inputParcel.getId());
+
+        Mockito.verify(parcelRepository, Mockito.never()).save(any());
+    }
+
+    @Test
     void updateStatus() {
         Parcel expectedParcel = ParcelTestData.createParcel();
         String expectedId = expectedParcel.getId();
         ParcelStatus newStatus = ParcelStatus.COLLECTED;
 
+        Mockito.when(parcelRepository.existsById(expectedId)).thenReturn(true);
         Mockito.when(parcelRepository.findById(expectedId)).thenReturn(Optional.of(expectedParcel));
 
         parcelService.updateStatus(expectedId, newStatus);
@@ -83,12 +117,36 @@ class ParcelServiceTest {
     }
 
     @Test
+    void updateStatus_shouldThrowException_whenParcelNotFound() {
+        String nonExistentId = "ididididi";
+        ParcelStatus newStatus = ParcelStatus.COLLECTED;
+
+        assertThatThrownBy(() -> parcelService.updateStatus(nonExistentId, newStatus))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessageContaining(nonExistentId);
+
+        Mockito.verify(parcelRepository, Mockito.never()).save(any(Parcel.class));
+    }
+
+    @Test
     void deleteById() {
         Parcel expectedParcel = ParcelTestData.createParcel();
         String expectedId = expectedParcel.getId();
 
+        Mockito.when(parcelRepository.existsById(expectedId)).thenReturn(true);
         parcelService.deleteById(expectedId);
 
         Mockito.verify(parcelRepository).deleteById(expectedId);
+    }
+
+    @Test
+    void deleteById_shouldThrowException_whenParcelNotFound() {
+        String nonExistentId = "ididididi";
+
+        assertThatThrownBy(() -> parcelService.deleteById(nonExistentId))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessageContaining(nonExistentId);
+
+        Mockito.verify(parcelRepository, Mockito.never()).deleteById(nonExistentId);
     }
 }
