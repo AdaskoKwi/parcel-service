@@ -1,0 +1,39 @@
+.package-info-card {
+    background: hsl(0, 0%, 96%);
+    padding: 1rem;
+    width: auto;
+    height: auto;
+}
+
+.package-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    padding-top: 2vh;
+}
+
+.options-div {
+    padding-top: 2vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.package-options-button {
+    background: hsl(44, 92%, 50%);
+    outline: none;
+    width: 100%;
+    height: auto;
+    padding: 1rem .5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    border: none;
+    transition: .2s ease-in-out;
+}
+
+.package-options-button:hover {
+    cursor: pointer;
+    background: #F7A008;
+    transition: .2s ease;
+}

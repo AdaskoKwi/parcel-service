@@ -1,0 +1,187 @@
+.send-package-page-div {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    padding-top: 2vh;
+}
+
+.package-form {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: start;
+    column-gap: 10vw;
+}
+
+.package-info-container {
+    width: 30vw;
+}
+
+.package-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.title-div {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding-bottom: 1vh;
+}
+
+.size-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 2vh;
+    padding-left: 1vw;
+}
+
+.size-label {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    background: whitesmoke;
+    width: 100%;
+    height: 5vh;
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding: 1rem;
+    gap: 1vw;
+}
+
+.size-label:hover {
+    cursor: pointer;
+}
+
+.size-label:has(input:checked) {
+    box-shadow: inset 0 0 0 4px hsl(44, 92%, 50%);
+}
+
+.size-label input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border: 1px solid #000;
+    border-radius: 50%;
+    background-color: #fff;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 8px;
+
+    padding: 0;
+}
+
+.size-label input[type="radio"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #000;
+
+    display: block;
+
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+}
+
+.size-label input[type="radio"]:checked::before {
+    transform: scale(1.2);
+}
+
+.package-summary-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 2vh;
+    animation: stick-shadow linear forwards;
+    position: sticky;
+    top: calc(12dvh + 2vh);
+}
+
+.package-summary-card {
+    background: whitesmoke;
+    width: 15vw;
+    height: 30vh;
+    padding: 1rem 2rem 1rem 2rem;
+
+    h2 {
+        margin-bottom: 2vh;
+    }
+
+    p {
+        font-size: 1.2rem;
+    }
+}
+
+.submit-form-button {
+    background: hsl(44, 92%, 50%);
+    outline: none;
+    width: 100%;
+    height: auto;
+    padding: 1rem .5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    border: none;
+    transition: .2s ease-in-out;
+}
+
+.submit-form-button:hover {
+    cursor: pointer;
+    background: #F7A008;
+    transition: .2s ease;
+}
+
+.locker-selection-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: center;
+    width: 30vw;
+    margin-top: 2vh;
+
+    h2 {
+        margin-bottom: 1vh;
+        text-align: left;
+        width: 100%;
+    }
+}
+
+.locker-list {
+    width: 100%;
+    margin-bottom: 5vh;
+}
+
+.is-fragile-container {
+    margin-top: 2vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: center;
+    width: 30vw;
+
+    .title-div {
+        width: 30vw;
+    }
+}
+
+.is-fragile-div {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    width: 30vw;
+    column-gap: 1vw;
+}
+

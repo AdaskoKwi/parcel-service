@@ -1,0 +1,33 @@
+.info-container {
+    padding-top: 2vh;
+    width: 30vw;
+}
+
+.title-div {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding-bottom: 1vh;
+    width: 100%;
+}
+
+.info-div {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    gap: 1vw;
+}
+
+.info-input-field {
+    p {
+        font-weight: 500;
+    }
+
+    input {
+        height: auto;
+        padding: .2rem;
+        font-size: 1.2rem;
+        width: 100%;
+        outline: none;
+    }
+}

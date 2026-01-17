@@ -1,0 +1,86 @@
+<div class="send-package-page-div">
+    <div class="package-form-wrapper">
+        <form [formGroup]="packageForm" (ngSubmit)="onSubmit()" class="package-form">
+            <div class="package-div">
+                <div class="package-info-container">
+                    <div class="title-div">
+                        <h2>Rozmiar przesyłki</h2>
+                    </div>
+
+                    <div class="size-div">
+                        @for (size of sizes; track size) {
+                            <label class="size-label">
+                                <input type="radio" [value]="size" formControlName="size">
+                                {{size}}
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <div class="data-container">
+                    <app-info-container
+                        label="Nadawca"
+                        [group]="packageForm.get('sender')"
+                    />
+                    <app-info-container
+                        label="Odbiorca"
+                        [group]="packageForm.get('receiver')"
+                    />
+                </div>
+
+                <div class="is-fragile-container">
+                    <div class="title-div">
+                        <h2>Czy paczka jest delikatna?</h2>
+                    </div>
+                    <div class="is-fragile-div">
+                        <label class="size-label">
+                            <input type="radio" [value]="true" formControlName="isFragile">
+                            Tak
+                        </label>
+                        <label class="size-label">
+                            <input type="radio" [value]="false" formControlName="isFragile">
+                            Nie
+                        </label>
+                    </div>
+                </div>
+
+                @if (!isLockerSelected) {
+                    <div class="locker-selection-div">
+                        <h2>Wybierz paczkomat</h2>
+
+                        <div class="locker-list">
+                            @for (locker of lockers; track locker.id) {
+                                <app-locker-card
+                                    [locker]="locker"
+                                    (onSelect)="handleLockerSelection($event)"
+                                />
+                            }
+                        </div>
+                    </div>
+                } @else {
+                    <div class="locker-selection-div">
+                        <h2>Zmień paczkomat?</h2>
+
+                        <div class="locker-list">
+                            <button (click)="handleLockerChange()" class="submit-form-button">Zmień</button>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="package-summary-wrapper">
+                <div class="package-summary-card">
+                    <h2>Podsumowanie</h2>
+                    <p>Rozmiar: <strong>{{packageForm.value.size}}</strong></p>
+                    <p>Nadawca: {{packageForm.value.sender?.firstName}} {{packageForm.value.sender?.lastName}}</p>
+                    <p>Odbiorca: {{packageForm.value.receiver?.firstName}} {{packageForm.value.receiver?.lastName}}</p>
+                    <p>Ostrożność: {{isFragile()}}</p>
+                    <p>Paczkomat: {{packageForm.value.selectedLocker?.location || "Brak"}}</p>
+                </div>
+                <button class="submit-form-button">Potwierdź</button>
+            </div>
+        </form>
+    </div>
+</div>
+

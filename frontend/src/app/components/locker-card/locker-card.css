@@ -1,0 +1,68 @@
+.locker-card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2vh 0 2vh 0;
+}
+
+.locker-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F7A008;
+    width: auto;
+    column-gap: 2vw;
+    border: none;
+    /*border-radius: 1.5rem;*/
+    box-shadow: 0 0 4px 4px hsl(0, 0%, 80%);
+    padding: 1rem 2rem 1rem 2rem;
+    transition: .2s ease-in-out;
+}
+
+.locker-card:hover {
+
+    transition: .2s ease;
+}
+
+.locker-image-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 7vh;
+    height: 7vh;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    padding: 1rem;
+
+    img {
+        object-fit: cover;
+    }
+}
+
+.locker-info-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+}
+
+.locker-action-div {
+
+}
+
+.locker-select-button {
+    width: 8vw;
+    height: 5vh;
+    font-size: 1.2rem;
+    background: white;
+    border: none;
+    /*border-radius: 1rem;*/
+    transition: .2s ease-in-out;
+}
+
+.locker-select-button:hover {
+    background: hsl(0, 0%, 90%);
+    transition: .2s ease;
+    cursor: pointer;
+}
