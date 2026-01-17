@@ -10,6 +10,7 @@ import pl.kul.backend.model.locker.LockerStatus;
 import pl.kul.backend.service.LockerService;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/lockers")
@@ -27,7 +28,7 @@ public class LockerController {
     }
 
     @GetMapping("/{id}")
-    public Locker getById(@PathVariable int id) {
+    public Optional<Locker> getById(@PathVariable int id) {
         return lockerService.getById(id);
     }
 

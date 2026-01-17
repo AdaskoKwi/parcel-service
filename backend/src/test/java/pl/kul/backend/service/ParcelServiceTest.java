@@ -8,7 +8,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import pl.kul.backend.exception.ParcelAlreadyExistsException;
+import pl.kul.backend.exception.parcel.ParcelAlreadyExistsException;
+import pl.kul.backend.exception.parcel.ParcelDoesNotExistException;
 import pl.kul.backend.model.parcel.Parcel;
 import pl.kul.backend.model.parcel.ParcelStatus;
 import pl.kul.backend.repository.ParcelRepository;
@@ -144,7 +145,7 @@ class ParcelServiceTest {
         String nonExistentId = "ididididi";
 
         assertThatThrownBy(() -> parcelService.deleteById(nonExistentId))
-                .isInstanceOf(RuntimeException.class)
+                .isInstanceOf(ParcelDoesNotExistException.class)
                 .hasMessageContaining(nonExistentId);
 
         Mockito.verify(parcelRepository, Mockito.never()).deleteById(nonExistentId);

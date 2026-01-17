@@ -2,8 +2,8 @@ package pl.kul.backend.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pl.kul.backend.exception.ParcelAlreadyExistsException;
-import pl.kul.backend.exception.ParcelDoesNotExistException;
+import pl.kul.backend.exception.parcel.ParcelAlreadyExistsException;
+import pl.kul.backend.exception.parcel.ParcelDoesNotExistException;
 import pl.kul.backend.model.parcel.Parcel;
 import pl.kul.backend.model.parcel.ParcelStatus;
 import pl.kul.backend.repository.ParcelRepository;
@@ -64,7 +64,7 @@ public class ParcelService {
 
     public void deleteById(String id) {
         if (!parcelRepository.existsById(id)) {
-            throw new RuntimeException("Parcel not found: " + id);
+            throw new ParcelDoesNotExistException(id);
         }
         parcelRepository.deleteById(id);
     }
