@@ -11,10 +11,10 @@ import {PackageInfoCard} from '../../components/package-info-card/package-info-c
   styleUrl: './package-info-page.css',
 })
 export class PackageInfoPage implements OnInit{
-    packageId: String | null = null;
+    parcelId: string | null = null;
     private route = inject(ActivatedRoute)
 
     ngOnInit(): void {
-        this.packageId = this.route.snapshot.paramMap.get('packageId');
+        this.parcelId = this.route.snapshot.paramMap.get('parcelId');
     }
 }

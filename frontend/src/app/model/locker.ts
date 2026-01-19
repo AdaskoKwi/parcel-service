@@ -1,9 +1,11 @@
 import {Slot} from './slot';
+import {Parcel} from './parcel';
+import {LockerStatus} from './union-types/LockerStatus';
 
 export interface Locker {
     id: number,
-    status: string,
     location: string,
-    parcels: [],
-    slots: Slot[]
+    parcels: Parcel[],
+    slots: Slot[],
+    status: LockerStatus
 }

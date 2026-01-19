@@ -1,5 +1,6 @@
 package pl.kul.backend.model.parcel;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
@@ -20,5 +21,6 @@ public class Parcel {
     String sender;
     String receiver;
 
-    boolean isFragile;
+    @JsonProperty("isFragile")
+    Boolean isFragile;
 }

@@ -1,45 +1,49 @@
-import {Component, Input} from '@angular/core';
-import {Package} from '../../model/package';
-import {User} from '../../model/user';
+import {Component, inject, input, OnInit, signal} from '@angular/core';
+import {Parcel} from '../../model/parcel';
+import {ParcelService} from '../../services/parcel/parcel-service';
+import {ParcelSize} from '../../model/union-types/ParcelSize';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-package-info-card',
     imports: [
+        RouterLink
     ],
   templateUrl: './package-info-card.html',
   styleUrl: './package-info-card.css',
 })
-export class PackageInfoCard {
+export class PackageInfoCard implements OnInit{
+    private parcelService = inject(ParcelService);
+
     statusText: string = "";
     sizeText: string = "";
-    @Input() packageId: string = "";
 
-     testPackage: Package = {
-        isFragile: true,
-        id: "20251228140409750468669",
-        receiver: {
-            firstName: "Adam",
-            lastName: "Nowakowski"
-        },
-        sender: {
-            firstName: "Adam",
-            lastName: "Nowak"
-        },
-        size: "SMALL",
-        status: "SHIPPED",
-         selectedLocker: null
+    parcelId = input.required<string | null>();
+    parcel= signal<Parcel | null>(null);
+
+    ngOnInit(): void {
+        this.loadParcel(this.parcelId()!);
+        console.log(this.parcel())
+    }
+
+    loadParcel(id: string) {
+        this.parcelService.getById(id).subscribe(parcel => {
+                this.parcel.set(parcel);
+                console.log(`ID ${id}`);
+            }
+        );
     }
 
     isShipped() {
-         return this.testPackage.status === "SHIPPED";
+         return this.parcel()?.status === "SHIPPED";
     }
 
     isCollected() {
-        return this.testPackage.status === "COLLECTED";
+        return this.parcel()?.status === "COLLECTED";
     }
 
     getStatusText() {
-         switch (this.testPackage.status) {
+         switch (this.parcel()?.status) {
              case "PENDING": this.statusText = "Oczekujący"; break;
              case "IN_TRANSIT": this.statusText = "W drodze"; break;
              case "SHIPPED": this.statusText = "Dostarczona"; break;
@@ -49,14 +53,10 @@ export class PackageInfoCard {
     }
 
     isFragile() {
-        return this.testPackage.isFragile ? "Tak" : "Nie";
+        return this.parcel()?.isFragile ? "Tak" : "Nie";
     }
 
-    getUserData(user: User) {
-         return user.firstName + " " + user.lastName;
-    }
-
-    getSizeText(size: string) {
+    getSizeText(size: ParcelSize | undefined) {
          switch (size) {
              case "SMALL": this.sizeText = "Mała"; break;
              case "MEDIUM": this.sizeText = "Średnia"; break;

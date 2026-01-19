@@ -16,7 +16,6 @@ import java.util.Optional;
 @Service
 public class ParcelService {
     private final ParcelRepository parcelRepository;
-    private final ParcelIdGenerator idGenerator = new ParcelIdGenerator(LocalDateTime.now());
 
     @Autowired
     public ParcelService(ParcelRepository parcelRepository) {
@@ -36,6 +35,7 @@ public class ParcelService {
     }
 
     public String addParcel(Parcel parcel) {
+        ParcelIdGenerator idGenerator = new ParcelIdGenerator(LocalDateTime.now());
         String parcelId = idGenerator.generateId();
 
         parcel.setId(parcelId);

@@ -38,7 +38,7 @@ public class ParcelController {
         parcel.setStatus(dto.status());
         parcel.setSender(dto.sender());
         parcel.setReceiver(dto.receiver());
-        parcel.setFragile(dto.isFragile());
+        parcel.setIsFragile(dto.isFragile());
 
         return parcelService.addParcel(parcel);
     }

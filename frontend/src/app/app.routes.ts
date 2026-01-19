@@ -8,7 +8,7 @@ import {CollectPackagePage} from './pages/collect-package-page/collect-package-p
 export const routes: Routes = [
     {path: '', component: MainView},
     {path: 'track', component: TrackPackagePage},
-    {path: 'track/:packageId', component: PackageInfoPage},
+    {path: 'track/:parcelId', component: PackageInfoPage},
     {path: 'send', component: SendPackagePage},
     {path: 'collect', component: CollectPackagePage}
 ];

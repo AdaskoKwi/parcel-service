@@ -8,6 +8,6 @@ public record ParcelDTO(
         ParcelStatus status,
         String sender,
         String receiver,
-        boolean isFragile
+        Boolean isFragile
 ) {
 }

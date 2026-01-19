@@ -53,6 +53,11 @@ public class LockerController {
         lockerService.addParcelToLocker(lockerId, dto.parcelId());
     }
 
+    @PutMapping("/remove/{lockerId}")
+    public void removeParcelFromLocker(@PathVariable int lockerId, @RequestBody ParcelIdDTO dto) {
+        lockerService.removeParcelFromLocker(lockerId, dto.parcelId());
+    }
+
     @PutMapping("/status/{id}")
     public void updateLockerStatus(@PathVariable int id, @RequestBody LockerStatus status) {
         lockerService.updateLockerStatus(id, status);

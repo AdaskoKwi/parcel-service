@@ -2,12 +2,12 @@
     <h1>Odbierz paczkę</h1>
     <div class="collect-input-container">
         <div class="collect-input-wrapper">
-            <input class="collect-input" [(ngModel)]="packageId" placeholder="Wpisz numer przesyłki">
+            <input class="collect-input" [(ngModel)]="parcelId" placeholder="Wpisz numer przesyłki">
             <p>Np. 87323498761234087293873 (23 znaki)</p>
         </div>
 
         <div class="button-container">
-            <button [disabled]="isInvalid()" [routerLink]="['/track', packageId()]" class="collect-button">Znajdź</button>
+            <button (click)="handleParcelCollection()" [disabled]="isInvalid()" [routerLink]="['/']" class="collect-button">Odbierz</button>
         </div>
     </div>
 </div>
