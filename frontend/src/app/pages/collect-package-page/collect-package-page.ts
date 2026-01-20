@@ -3,6 +3,7 @@ import {FormsModule} from '@angular/forms';
 import {Router, RouterLink} from '@angular/router';
 import {ParcelService} from '../../services/parcel/parcel-service';
 import {Parcel} from '../../model/parcel';
+import {LockerService} from '../../services/locker/locker-service';
 
 @Component({
   selector: 'app-collect-package-page',
@@ -15,17 +16,21 @@ import {Parcel} from '../../model/parcel';
 })
 export class CollectPackagePage {
     private parcelService = inject(ParcelService);
+    private lockerService = inject(LockerService);
     private router = inject(Router);
 
     handleParcelCollection() {
-        this.loadParcel(this.parcelId());
+        let id = this.parcelId();
+        this.loadParcel(id);
 
         let status = this.parcel()?.status;
-        let id = this.parcel()?.id;
+
+        console.log(this.parcel());
 
         if (status === "SHIPPED") {
-            this.parcelService.updateStatus(id, "COLLECTED");
-            console.log(`Collected package of id ${id}`);
+            this.parcelService.updateStatus(id, "COLLECTED").subscribe();
+            this.lockerService.removeParcelFromLocker(id).subscribe();
+            alert(`Odebrano paczkę o id ${id}`);
         } else {
             alert("Paczka musi być dostarczona by można było ją odebrać")
             this.router.navigate(['/collect'])

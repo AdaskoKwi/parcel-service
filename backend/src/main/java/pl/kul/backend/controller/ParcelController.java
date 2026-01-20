@@ -3,8 +3,8 @@ package pl.kul.backend.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import pl.kul.backend.DTO.ParcelDTO;
+import pl.kul.backend.DTO.ParcelStatusDTO;
 import pl.kul.backend.model.parcel.Parcel;
-import pl.kul.backend.model.parcel.ParcelStatus;
 import pl.kul.backend.service.ParcelService;
 
 import java.util.List;
@@ -43,9 +43,9 @@ public class ParcelController {
         return parcelService.addParcel(parcel);
     }
 
-    @PutMapping("/{id}")
-    public void updateStatus(@PathVariable String id, @RequestBody ParcelStatus status) {
-        parcelService.updateStatus(id, status);
+    @PutMapping("/status/{id}")
+    public void updateStatus(@PathVariable String id, @RequestBody ParcelStatusDTO statusDTO) {
+        parcelService.updateStatus(id, statusDTO.status());
     }
 
     @DeleteMapping("/{id}")
