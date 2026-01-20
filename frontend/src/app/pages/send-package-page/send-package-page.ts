@@ -1,8 +1,13 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {LockerCard} from '../../components/locker-card/locker-card';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {InfoContainer} from '../../components/info-container/info-container';
 import {Locker} from '../../model/locker';
+import {LockerService} from '../../services/locker/locker-service';
+import {ParcelService} from '../../services/parcel/parcel-service';
+import {Parcel} from '../../model/parcel';
+import {Router} from '@angular/router';
+import {ParcelSize} from '../../model/union-types/ParcelSize';
 
 @Component({
   selector: 'app-send-package-page',
@@ -10,20 +15,28 @@ import {Locker} from '../../model/locker';
         LockerCard,
         FormsModule,
         InfoContainer,
-        ReactiveFormsModule
+        ReactiveFormsModule,
     ],
   templateUrl: './send-package-page.html',
   styleUrl: './send-package-page.css',
 })
 export class SendPackagePage implements OnInit{
-    private formBuilder: FormBuilder = inject(FormBuilder)
+    private router = inject(Router)
+    private formBuilder: FormBuilder = inject(FormBuilder);
+    private lockerService: LockerService = inject(LockerService);
+    private parcelService: ParcelService = inject(ParcelService);
+
+    lockers = signal<Locker[]>([]);
+
     isLockerSelected: boolean = false;
-    packageForm!: FormGroup;
-    sizes: string[] = ["Mała", "Średnia", "Duża"];
+    parcelForm!: FormGroup;
+    sizes: ParcelSize[] = ["SMALL", "MEDIUM", "LARGE"];
 
     ngOnInit(): void {
-        this.packageForm = this.formBuilder.group({
-            size: ["Mała", Validators.required],
+        this.loadAllLockers();
+
+        this.parcelForm = this.formBuilder.group({
+            size: ["SMALL", Validators.required],
             sender: this.formBuilder.group({
                 firstName: ["", Validators.required],
                 lastName: ["", Validators.required]
@@ -37,72 +50,62 @@ export class SendPackagePage implements OnInit{
         })
     };
 
+    private loadAllLockers() {
+        this.lockerService.getAll().subscribe(lockers => {
+            this.lockers.set(lockers);
+            console.log(this.lockers)
+        });
+    }
+
     handleLockerSelection(selectedLocker: any) {
-        this.packageForm.get('selectedLocker')?.setValue(selectedLocker);
+        this.parcelForm.get('selectedLocker')?.setValue(selectedLocker);
         this.isLockerSelected = !this.isLockerSelected;
     }
 
     handleLockerChange() {
-        this.packageForm.get('selectedLocker')?.setValue(null);
+        this.parcelForm.get('selectedLocker')?.setValue(null);
         this.isLockerSelected = !this.isLockerSelected;
     }
 
     onSubmit() {
-        if (this.packageForm.valid) {
-            console.log("Dane wysyłki: ", this.packageForm.value);
+        if (this.parcelForm.valid) {
+            const val = this.parcelForm.getRawValue();
+
+            const locker: Locker = val.selectedLocker;
+
+            const parcel: Parcel = {
+                id: '',
+                size: val.size,
+                sender: `${val.sender.firstName} ${val.sender.lastName}`,
+                receiver: `${val.receiver.firstName} ${val.receiver.lastName}`,
+                isFragile: val.isFragile,
+                status: "PENDING"
+            };
+
+            this.parcelService.addParcel(parcel).subscribe({
+                    next: (parcelId) => {
+                        console.log(parcelId);
+
+                        this.lockerService.addParcelToLocker(locker.id, parcelId).subscribe(() => {
+                            this.router.navigate(['/track', parcelId!]);
+                            parcelId = '';
+                        });
+                    }
+                }
+            );
+
         }
     }
 
     isFragile() {
-        return this.packageForm.value.isFragile ? "Tak" : "Nie";
+        return this.parcelForm.value.isFragile ? "Tak" : "Nie";
     }
 
-    lockers: Locker[] = [
-        {
-            id: 5,
-            status: "ACTIVE",
-            location: "ul. Lipowa 13, 20-120 Lublin",
-            parcels: [],
-            slots: [
-                {
-                    id: 105,
-                    size: "SMALL",
-                    capacity: 20
-                },
-                {
-                    id: 106,
-                    size: "MEDIUM",
-                    capacity: 10
-                },
-                {
-                    id: 107,
-                    size: "LARGE",
-                    capacity: 5
-                }
-            ]
-        },
-        {
-            id: 6,
-            status: "ACTIVE",
-            location: "ul. Lipowa 13, 20-120 Lublin",
-            parcels: [],
-            slots: [
-                {
-                    id: 105,
-                    size: "SMALL",
-                    capacity: 20
-                },
-                {
-                    id: 106,
-                    size: "MEDIUM",
-                    capacity: 10
-                },
-                {
-                    id: 107,
-                    size: "LARGE",
-                    capacity: 5
-                }
-            ]
+    getSizeText(size: ParcelSize) {
+        switch (size) {
+            case "SMALL": return "Mała";
+            case "MEDIUM": return "Średnia";
+            case "LARGE": return "Duża";
         }
-    ]
+    }
 }

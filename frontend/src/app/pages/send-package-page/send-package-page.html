@@ -1,6 +1,6 @@
 <div class="send-package-page-div">
     <div class="package-form-wrapper">
-        <form [formGroup]="packageForm" (ngSubmit)="onSubmit()" class="package-form">
+        <form [formGroup]="parcelForm" (ngSubmit)="onSubmit()" class="package-form">
             <div class="package-div">
                 <div class="package-info-container">
                     <div class="title-div">
@@ -11,7 +11,7 @@
                         @for (size of sizes; track size) {
                             <label class="size-label">
                                 <input type="radio" [value]="size" formControlName="size">
-                                {{size}}
+                                {{getSizeText(size)}}
                             </label>
                         }
                     </div>
@@ -20,11 +20,11 @@
                 <div class="data-container">
                     <app-info-container
                         label="Nadawca"
-                        [group]="packageForm.get('sender')"
+                        [group]="parcelForm.get('sender')"
                     />
                     <app-info-container
                         label="Odbiorca"
-                        [group]="packageForm.get('receiver')"
+                        [group]="parcelForm.get('receiver')"
                     />
                 </div>
 
@@ -49,7 +49,7 @@
                         <h2>Wybierz paczkomat</h2>
 
                         <div class="locker-list">
-                            @for (locker of lockers; track locker.id) {
+                            @for (locker of lockers(); track $index) {
                                 <app-locker-card
                                     [locker]="locker"
                                     (onSelect)="handleLockerSelection($event)"
@@ -72,13 +72,13 @@
             <div class="package-summary-wrapper">
                 <div class="package-summary-card">
                     <h2>Podsumowanie</h2>
-                    <p>Rozmiar: <strong>{{packageForm.value.size}}</strong></p>
-                    <p>Nadawca: {{packageForm.value.sender?.firstName}} {{packageForm.value.sender?.lastName}}</p>
-                    <p>Odbiorca: {{packageForm.value.receiver?.firstName}} {{packageForm.value.receiver?.lastName}}</p>
+                    <p>Rozmiar: <strong>{{getSizeText(parcelForm.value.size)}}</strong></p>
+                    <p>Nadawca: {{parcelForm.value.sender?.firstName}} {{parcelForm.value.sender?.lastName}}</p>
+                    <p>Odbiorca: {{parcelForm.value.receiver?.firstName}} {{parcelForm.value.receiver?.lastName}}</p>
                     <p>Ostrożność: {{isFragile()}}</p>
-                    <p>Paczkomat: {{packageForm.value.selectedLocker?.location || "Brak"}}</p>
+                    <p>Paczkomat: {{parcelForm.value.selectedLocker?.location || "Brak"}}</p>
                 </div>
-                <button class="submit-form-button">Potwierdź</button>
+                <button type="submit" class="submit-form-button">Potwierdź</button>
             </div>
         </form>
     </div>
