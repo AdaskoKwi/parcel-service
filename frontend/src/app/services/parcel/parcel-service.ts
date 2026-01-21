@@ -27,10 +27,10 @@ export class ParcelService {
         );
     }
 
-    updateStatus(id: string | undefined, status: ParcelStatus) {
-        const url = `${this.PARCEL_API_URL}/${id}`;
+    updateStatus(id: string | undefined, status: ParcelStatus): Observable<void> {
+        const url = `${this.PARCEL_API_URL}/status/${id}`;
 
-        return this.http.put(url, status).pipe(
+        return this.http.put<void>(url, {status: status}).pipe(
             catchError(this.handleError)
         );
     }

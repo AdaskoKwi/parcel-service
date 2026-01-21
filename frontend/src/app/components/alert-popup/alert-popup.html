@@ -1,0 +1,9 @@
+@if (isOpen()) {
+    <div class="popup-overlay" (click)="isOpen.set(false)">
+        <div class="popup-card" (click)="$event.stopPropagation()">
+            <h3>{{title()}}</h3>
+            <p>{{message()}}</p>
+            <button (click)="isOpen.set(false)">OK</button>
+        </div>
+    </div>
+}

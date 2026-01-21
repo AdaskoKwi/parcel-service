@@ -1,8 +1,7 @@
 package pl.kul.backend.model.parcel;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,6 +15,7 @@ public class Parcel {
     String id;
 
     ParcelSize size;
+    @Enumerated(EnumType.STRING)
     ParcelStatus status;
 
     String sender;

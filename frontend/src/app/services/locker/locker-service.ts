@@ -26,6 +26,14 @@ export class LockerService {
         );
     }
 
+    removeParcelFromLocker(parcelId: string): Observable<void> {
+        const url = `${this.LOCKER_API_URL}/remove/${parcelId}`;
+
+        return this.http.put<void>(url, {id: parcelId}).pipe(
+            catchError(this.handleError)
+        );
+    }
+
     private handleError(error: HttpErrorResponse) {
         let errorMessage = 'Unknown error occurred';
 

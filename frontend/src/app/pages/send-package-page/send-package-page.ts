@@ -8,6 +8,7 @@ import {ParcelService} from '../../services/parcel/parcel-service';
 import {Parcel} from '../../model/parcel';
 import {Router} from '@angular/router';
 import {ParcelSize} from '../../model/union-types/ParcelSize';
+import {PackageSummary} from '../../components/package-summary/package-summary';
 
 @Component({
   selector: 'app-send-package-page',
@@ -16,6 +17,7 @@ import {ParcelSize} from '../../model/union-types/ParcelSize';
         FormsModule,
         InfoContainer,
         ReactiveFormsModule,
+        PackageSummary,
     ],
   templateUrl: './send-package-page.html',
   styleUrl: './send-package-page.css',

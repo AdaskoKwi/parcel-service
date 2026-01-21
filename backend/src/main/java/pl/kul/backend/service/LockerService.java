@@ -10,6 +10,7 @@ import pl.kul.backend.model.locker.LockerStatus;
 import pl.kul.backend.model.parcel.Parcel;
 import pl.kul.backend.repository.LockerRepository;
 import pl.kul.backend.repository.ParcelRepository;
+import pl.kul.backend.utils.LockerFinder;
 
 import java.util.List;
 import java.util.Optional;
@@ -74,28 +75,29 @@ public class LockerService {
         }
     }
 
-    public void removeParcelFromLocker(int lockerId, String parcelId) {
-        if (!lockerRepository.existsById(lockerId)) {
-            throw new LockerDoesNotExistException(lockerId);
-        }
-
+    public void removeParcelFromLocker(String parcelId) {
         if (!parcelRepository.existsById(parcelId)) {
             throw new ParcelDoesNotExistException(parcelId);
         }
 
-        Optional<Locker> lockerOptional = getById(lockerId);
+        List<Locker> lockers = getAll();
         Optional<Parcel> parcelOptional = parcelService.getById(parcelId);
 
-        if (lockerOptional.isPresent() && parcelOptional.isPresent()) {
-            Locker locker = lockerOptional.get();
+        if (parcelOptional.isPresent()) {
             Parcel parcel = parcelOptional.get();
 
-            if (isActive(locker.getStatus()) && containsParcel(locker, parcel)) {
-                List<Parcel> newParcels = locker.getParcels();
-                newParcels.remove(parcel);
-                locker.setParcels(newParcels);
+            Optional<Locker> lockerOptional = LockerFinder.findLockerContainingParcel(lockers, parcel);
 
-                lockerRepository.save(locker);
+            if (lockerOptional.isPresent()) {
+                Locker locker = lockerOptional.get();
+
+                if (isActive(locker.getStatus()) && containsParcel(locker, parcel)) {
+                    List<Parcel> newParcels = locker.getParcels();
+                    newParcels.remove(parcel);
+                    locker.setParcels(newParcels);
+
+                    lockerRepository.save(locker);
+                }
             }
         }
     }
