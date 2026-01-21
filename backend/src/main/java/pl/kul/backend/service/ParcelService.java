@@ -2,6 +2,7 @@ package pl.kul.backend.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import pl.kul.backend.exception.parcel.ParcelAlreadyExistsException;
 import pl.kul.backend.exception.parcel.ParcelDoesNotExistException;
 import pl.kul.backend.model.parcel.Parcel;
@@ -67,5 +68,17 @@ public class ParcelService {
             throw new ParcelDoesNotExistException(id);
         }
         parcelRepository.deleteById(id);
+    }
+
+    @Transactional
+    public void simulateStatusChanges() {
+        List<Parcel> parcels = getAll();
+
+        for (Parcel p : parcels) {
+            switch (p.getStatus()) {
+                case PENDING -> p.setStatus(ParcelStatus.IN_TRANSIT);
+                case IN_TRANSIT -> p.setStatus(ParcelStatus.SHIPPED);
+            }
+        }
     }
 }
