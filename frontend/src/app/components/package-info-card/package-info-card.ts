@@ -46,7 +46,8 @@ export class PackageInfoCard implements OnInit{
          switch (this.parcel()?.status) {
              case "PENDING": this.statusText = "Oczekujący"; break;
              case "IN_TRANSIT": this.statusText = "W drodze"; break;
-             case "SHIPPED": this.statusText = "Dostarczona"; break;
+             case "SHIPPED": this.statusText = "W paczkomacie"; break;
+             case  "COLLECTED": this.statusText = "Odebrano"; break;
          }
 
          return this.statusText;

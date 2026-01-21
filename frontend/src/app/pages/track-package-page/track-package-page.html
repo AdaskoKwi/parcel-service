@@ -2,13 +2,22 @@
     <h1>Śledź paczkę</h1>
     <div class="track-input-container">
         <div class="track-input-wrapper">
-            <input class="track-input" [(ngModel)]="packageId" placeholder="Wpisz numer przesyłki">
+            <input class="track-input" [(ngModel)]="packageIdSignal" placeholder="Wpisz numer przesyłki">
             <p>Np. 87323498761234087293873 (23 znaki)</p>
         </div>
 
         <div class="button-container">
-            <button [disabled]="isInvalid()" [routerLink]="['/track', packageId()]" class="track-button">Znajdź</button>
-            <p>.</p>
+            <button
+                (click)="handleParcelIdSubmit()"
+                [disabled]="isInvalid()"
+                class="track-button">Znajdź
+            </button>
         </div>
     </div>
+
+    <app-alert-popup
+        [(isOpen)]="isPopupOpen"
+        [message]="popupMessage()"
+        title="Nie znaleziono paczki"
+    />
 </div>

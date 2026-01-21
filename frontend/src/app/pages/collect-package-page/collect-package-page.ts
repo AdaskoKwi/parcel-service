@@ -1,15 +1,16 @@
-import {Component, computed, inject, model, signal} from '@angular/core';
+import {Component, computed, inject, signal} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {Router, RouterLink} from '@angular/router';
 import {ParcelService} from '../../services/parcel/parcel-service';
 import {Parcel} from '../../model/parcel';
 import {LockerService} from '../../services/locker/locker-service';
+import {firstValueFrom} from 'rxjs';
+import {AlertPopup} from '../../components/alert-popup/alert-popup';
 
 @Component({
   selector: 'app-collect-package-page',
     imports: [
-        RouterLink,
-        FormsModule
+        FormsModule,
+        AlertPopup
     ],
   templateUrl: './collect-package-page.html',
   styleUrl: './collect-package-page.css',
@@ -17,40 +18,46 @@ import {LockerService} from '../../services/locker/locker-service';
 export class CollectPackagePage {
     private parcelService = inject(ParcelService);
     private lockerService = inject(LockerService);
-    private router = inject(Router);
 
-    handleParcelCollection() {
-        let id = this.parcelId();
-        this.loadParcel(id);
+    isPopupOpen = signal(false);
+    popupMessage = signal('');
 
-        let status = this.parcel()?.status;
+    parcel = signal<Parcel | undefined>(undefined);
+    parcelIdSignal = signal<string>("")
 
-        console.log(this.parcel());
+    async handleParcelCollection() {
+        await this.loadParcel(this.parcelIdSignal());
 
-        if (status === "SHIPPED") {
-            this.parcelService.updateStatus(id, "COLLECTED").subscribe();
-            this.lockerService.removeParcelFromLocker(id).subscribe();
-            alert(`Odebrano paczkę o id ${id}`);
+        if (this.parcel()?.status === "SHIPPED") {
+            this.parcelService.updateStatus(this.parcelIdSignal(), "COLLECTED").subscribe();
+            this.lockerService.removeParcelFromLocker(this.parcelIdSignal()).subscribe();
+
+            this.setPopupData(`Paczka o numerze : ${this.parcelIdSignal()} została pomyślnie odebrana`, true);
         } else {
-            alert("Paczka musi być dostarczona by można było ją odebrać")
-            this.router.navigate(['/collect'])
+            this.setPopupData('Paczka musi być w paczkomacie by można było ją odebrać', true);
+        }
+
+        this.parcel.set(undefined);
+        this.parcelIdSignal.set('');
+    }
+
+    async loadParcel(id: string) {
+        try {
+            const parcel = await firstValueFrom(this.parcelService.getById(id));
+            this.parcel.set(parcel);
+        } catch (e) {
+            console.error(e);
+            this.parcel.set(undefined);
         }
     }
 
-    loadParcel(id: string) {
-        this.parcelService.getById(id).subscribe(parcel => {
-                this.parcel.set(parcel);
-                console.log(`ID ${id}`);
-            }
-        );
+    private setPopupData(message: string, isOpen: boolean) {
+        this.popupMessage.set(message);
+        this.isPopupOpen.set(isOpen);
     }
 
-    parcel = signal<Parcel | null>(null);
-
-    parcelId = model<string>("")
-
-    hasDigitsOnly = computed(() => /^\d+$/.test(this.parcelId()));
-    isCorrectLength = computed(() => this.parcelId().length === 23);
+    hasDigitsOnly = computed(() => /^\d+$/.test(this.parcelIdSignal()));
+    isCorrectLength = computed(() => this.parcelIdSignal().length === 23);
 
     isInvalid = computed(() => !this.hasDigitsOnly() || !this.isCorrectLength())
 }

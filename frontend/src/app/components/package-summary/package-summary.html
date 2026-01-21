@@ -1,0 +1,11 @@
+<div class="package-summary-wrapper">
+    <div class="package-summary-card">
+        <h2>Podsumowanie</h2>
+        <p>Rozmiar: <strong>{{size()}}</strong></p>
+        <p>Nadawca: {{senderName()}} {{senderLastName()}}</p>
+        <p>Odbiorca: {{receiverName()}} {{receiverLastName()}}</p>
+        <p>Ostrożność: {{isFragileText()}}</p>
+        <p>Paczkomat: {{locker() || 'Brak'}}</p>
+    </div>
+    <button type="submit" class="submit-form-button">Potwierdź</button>
+</div>
