@@ -14,6 +14,6 @@ public class ParcelStatusChangeScheduler {
 
     @Scheduled(cron = "*/30 * * * * *")
     public void changeStatuses() {
-        parcelService.simulateStatusChanges();
+        parcelService.simulateStatusChanges(parcelService.getAll());
     }
 }

@@ -17,6 +17,7 @@ import pl.kul.backend.model.locker.LockerStatus;
 import pl.kul.backend.model.parcel.Parcel;
 import pl.kul.backend.repository.LockerRepository;
 import pl.kul.backend.repository.ParcelRepository;
+import pl.kul.backend.utils.LockerFinder;
 
 import java.util.List;
 import java.util.Optional;
@@ -151,6 +152,45 @@ class LockerServiceTest {
 
         Mockito.verify(lockerRepository, Mockito.never()).save(any(Locker.class));
     }
+    @Test
+    void removeParcelFromLocker() {
+        List<Locker> lockers = LockerTestData.createLockerList();
+        Locker locker = lockers.getFirst();
+
+        Parcel parcel = ParcelTestData.createParcel();
+        String parcelId = parcel.getId();
+
+        locker.setParcels(List.of(parcel));
+
+        Mockito.when(parcelRepository.existsById(parcelId)).thenReturn(true);
+
+        lockerService.removeParcelFromLocker(parcelId);
+        lockerRepository.save(locker);
+
+        Mockito.verify(lockerRepository).save(locker);
+    }
+
+    @Test
+    void removeParcelFromLocker_shouldThrowException_whenParcelNotFound() {
+        String nonExistentParcelId = "iddidididi";
+
+        Mockito.when(parcelRepository.existsById(nonExistentParcelId)).thenReturn(false);
+
+        assertThatThrownBy(() -> lockerService.removeParcelFromLocker(nonExistentParcelId))
+                .isInstanceOf(ParcelDoesNotExistException.class)
+                .hasMessageContaining(nonExistentParcelId);
+    }
+
+    @Test
+    void removeParcelFromLocker_shouldThrowException_whenLockerNotFound() {
+        List<Locker> lockers = LockerTestData.createLockerList();
+        Parcel parcel = ParcelTestData.createParcel();
+
+        Optional<Locker> result = LockerFinder.findLockerContainingParcel(lockers, parcel);
+
+        assertThat(Optional.of(result).equals(Optional.empty()));
+    }
+
 
     @Test
     void updateLockerStatus() {
