@@ -3,6 +3,7 @@ package pl.kul.backend.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import pl.kul.backend.DTO.LockerDTO;
+import pl.kul.backend.DTO.LockerIdAndParcelIdDTO;
 import pl.kul.backend.DTO.ParcelIdDTO;
 import pl.kul.backend.model.locker.Locker;
 import pl.kul.backend.model.locker.LockerSlot;
@@ -56,6 +57,14 @@ public class LockerController {
     @PutMapping("/remove/{parcelId}")
     public void removeParcelFromLocker(@PathVariable String parcelId) {
         lockerService.removeParcelFromLocker(parcelId);
+    }
+
+    @PutMapping("/redirect")
+    public void redirectParcel(@RequestBody LockerIdAndParcelIdDTO lockerIdAndParcelIdDTO) {
+        int newLockerId = lockerIdAndParcelIdDTO.lockerId();
+        String parcelId = lockerIdAndParcelIdDTO.parcelId();
+
+        lockerService.redirectParcel(newLockerId, parcelId);
     }
 
     @PutMapping("/status/{id}")
