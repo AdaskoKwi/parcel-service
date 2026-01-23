@@ -33,6 +33,11 @@ public class LockerController {
         return lockerService.getById(id);
     }
 
+    @GetMapping("/by-parcel/{parcelId}")
+    public Optional<Locker> getByParcelId(@PathVariable String parcelId) {
+        return lockerService.getByParcelId(parcelId);
+    }
+
     @PostMapping("/add")
     public void addLocker(@RequestBody LockerDTO dto) {
         Locker locker = new Locker();

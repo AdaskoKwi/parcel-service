@@ -3,6 +3,8 @@ import {Parcel} from '../../model/parcel';
 import {ParcelService} from '../../services/parcel/parcel-service';
 import {ParcelSize} from '../../model/union-types/ParcelSize';
 import {RouterLink} from '@angular/router';
+import {Locker} from '../../model/locker';
+import {LockerService} from '../../services/locker/locker-service';
 
 @Component({
   selector: 'app-package-info-card',
@@ -14,24 +16,35 @@ import {RouterLink} from '@angular/router';
 })
 export class PackageInfoCard implements OnInit{
     private parcelService = inject(ParcelService);
+    private lockerService = inject(LockerService);
 
     statusText: string = "";
     sizeText: string = "";
 
     parcelId = input.required<string | null>();
     parcel= signal<Parcel | null>(null);
+    locker = signal<Locker | undefined>(undefined)
 
     ngOnInit(): void {
         this.loadParcel(this.parcelId()!);
-        console.log(this.parcel())
+        this.loadLockerContainingParcel(this.parcelId()!);
+
+        console.log(this.parcel());
+        console.log(this.locker());
     }
 
     loadParcel(id: string) {
         this.parcelService.getById(id).subscribe(parcel => {
-                this.parcel.set(parcel);
-                console.log(`ID ${id}`);
-            }
-        );
+            this.parcel.set(parcel);
+            console.log(`ID ${id}`);
+        });
+    }
+
+    loadLockerContainingParcel(id: string) {
+        this.lockerService.getByParcelId(id).subscribe(locker => {
+            this.locker.set(locker);
+            console.log(`Locked ID: ${locker.id}`)
+        });
     }
 
     isShipped() {

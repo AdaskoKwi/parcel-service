@@ -4,6 +4,7 @@
     @if (this.parcel() !== null) {
         <div class="package-info">
             <h3>Status przesyłki: {{getStatusText()}}</h3>
+            <p><strong>Paczkomat: </strong>{{locker()?.location}}</p>
             <p>Numer przesyłki: {{parcel()?.id}}</p>
             <p>Rozmiar: {{getSizeText(parcel()?.size)}}</p>
             <p>Dane nadawcy: {{parcel()?.sender}}</p>
@@ -14,7 +15,7 @@
         <div class="options-div">
             @if (!isCollected()) {
                 @if (!isShipped()) {
-                    <button class="package-options-button">Przekieruj do innego paczkomatu</button>
+                    <button [routerLink]="['/redirect', parcelId()]" class="package-options-button">Przekieruj do innego paczkomatu</button>
                 } @else {
                     <button routerLink="/collect" class="package-options-button">Odbierz paczkę</button>
                 }

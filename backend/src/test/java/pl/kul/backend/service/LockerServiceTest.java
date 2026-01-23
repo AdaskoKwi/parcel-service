@@ -80,10 +80,34 @@ class LockerServiceTest {
     void getById_shouldThrowException_whenLockerDoesntExist() {
         int nonExistentId = 124241;
 
-        Mockito.when(lockerRepository.findById(nonExistentId)).thenThrow(LockerDoesNotExistException.class);
+        Mockito.when(lockerRepository.findById(nonExistentId))
+                .thenThrow(LockerDoesNotExistException.class);
 
         assertThatThrownBy(() -> lockerService.getById(nonExistentId))
                 .isInstanceOf(LockerDoesNotExistException.class);
+    }
+
+    @Test
+    void getByParcelId() {
+        List<Locker> lockers = LockerTestData.createLockerList();
+        Locker expectedLocker = lockers.getFirst();
+        Parcel heldParcel = ParcelTestData.createParcel();
+
+        expectedLocker.setParcels(List.of(heldParcel));
+
+        Optional<Locker> result = LockerFinder
+                .findLockerContainingParcel(lockers, heldParcel);
+
+        result.ifPresent(locker -> assertThat(locker)
+                .isSameAs(expectedLocker));
+    }
+
+    @Test
+    void getByParcelId_shouldThrowException_whenNoParcelFound() {
+        String nonExistentId = "idiiddidid";
+
+        assertThatThrownBy(() -> lockerService.getByParcelId(nonExistentId))
+                .hasMessageContaining(nonExistentId);
     }
 
     @Test
@@ -185,7 +209,6 @@ class LockerServiceTest {
 
         assertThat(Optional.of(result).equals(Optional.empty()));
     }
-
 
     @Test
     void updateLockerStatus() {

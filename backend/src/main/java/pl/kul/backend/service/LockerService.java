@@ -37,6 +37,14 @@ public class LockerService {
         return Optional.of(locker);
     }
 
+    public Optional<Locker> getByParcelId(String parcelId) {
+        List<Locker> lockers = getAll();
+        Parcel parcel = parcelService.getById(parcelId)
+                .orElseThrow(() -> new ParcelDoesNotExistException(parcelId));
+
+        return LockerFinder.findLockerContainingParcel(lockers, parcel);
+    }
+
     public void addLocker(Locker locker) {
         int lockerId = locker.getId();
 
