@@ -150,4 +150,17 @@ class ParcelServiceTest {
 
         Mockito.verify(parcelRepository, Mockito.never()).deleteById(nonExistentId);
     }
+
+    @Test
+    void simulateStatusChange() {
+        List<Parcel> parcels = ParcelTestData.createParcelList();
+
+        parcelService.simulateStatusChanges(parcels);
+
+//        Pierwsza paczka ma PENDING -> IN_TRANSIT, druga IN_TRANSIT -> SHIPPED, a
+//        trzecia ma status SHIPPED, którego scheduler ma nie zmieniać
+        assertThat(parcels.getFirst().getStatus().equals(ParcelStatus.IN_TRANSIT));
+        assertThat(parcels.get(1).getStatus().equals(ParcelStatus.SHIPPED));
+        assertThat(parcels.getLast().getStatus().equals(ParcelStatus.SHIPPED));
+    }
 }

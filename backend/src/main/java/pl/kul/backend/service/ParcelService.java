@@ -71,9 +71,7 @@ public class ParcelService {
     }
 
     @Transactional
-    public void simulateStatusChanges() {
-        List<Parcel> parcels = getAll();
-
+    public void simulateStatusChanges(List<Parcel> parcels) {
         for (Parcel p : parcels) {
             switch (p.getStatus()) {
                 case PENDING -> p.setStatus(ParcelStatus.IN_TRANSIT);
