@@ -28,6 +28,13 @@ public class Locker {
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LockerSlot> slots = new ArrayList<>();
 
+    public Locker(LockerStatus status, String location, List<Parcel> parcels, List<LockerSlot> slots) {
+        this.status = status;
+        this.parcels = parcels;
+        this.location = location;
+        this.slots = slots;
+    }
+
     public boolean hasSpace(ParcelSize size) {
         long count = parcels.stream()
                 .filter(p -> p.getSize() == size)

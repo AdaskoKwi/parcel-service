@@ -19,4 +19,9 @@ public class LockerSlot {
     private ParcelSize size;
 
     private int capacity;
+
+    public LockerSlot(ParcelSize size, int capacity) {
+        this.size = size;
+        this.capacity = capacity;
+    }
 }
