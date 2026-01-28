@@ -34,6 +34,25 @@ export class LockerService {
         );
     }
 
+    redirectParcel(newLockerId: number, parcelId: string) {
+        const url = `${this.LOCKER_API_URL}/redirect`;
+
+        return this.http.put<void>(url, {
+            lockerId: newLockerId,
+            parcelId: parcelId
+        }).pipe(
+            catchError(this.handleError)
+        );
+    }
+
+    getByParcelId(parcelId: string) {
+        const url = `${this.LOCKER_API_URL}/by-parcel/${parcelId}`;
+
+        return this.http.get<Locker>(url).pipe(
+            catchError(this.handleError)
+        );
+    }
+
     private handleError(error: HttpErrorResponse) {
         let errorMessage = 'Unknown error occurred';
 

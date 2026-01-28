@@ -1,0 +1,26 @@
+<div class="redirect-info-page-div">
+    <div class="locker-list-container">
+        <div class="locker-list">
+            <h2>Wybierz paczkomat</h2>
+            @for (locker of lockers(); track $index) {
+                <app-locker-card
+                    [locker]="locker"
+                    (onSelect)="handleLockerSelection($event)"
+                />
+            }
+        </div>
+    </div>
+    <div class="summary-and-action-container">
+        <div class="summary-and-action">
+            @if (currentLocker() !== undefined) {
+                @if (parcelId !== null) {
+                    <h3>Wybrany paczkomat:</h3>
+                    <p><strong>Adres</strong>: {{currentLocker()?.location}}</p>
+                    <button (click)="handleRedirectionAndRouteToTracker()" class="submit-button">Przekieruj paczkę</button>
+                }
+            } @else {
+                <h3>Wybierz paczkomat</h3>
+            }
+        </div>
+    </div>
+</div>
